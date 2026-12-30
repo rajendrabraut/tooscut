@@ -55,7 +55,7 @@ interface RenderSnapshotMatcherResult {
 
 declare module "vitest" {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface Assertion<T> {
+  interface Assertion<R extends void | Promise<void> = void, T = unknown> {
     toMatchRenderSnapshot(
       frame: RenderFrame,
       snapshotName: string,
